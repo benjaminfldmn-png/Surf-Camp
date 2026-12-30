@@ -1,0 +1,133 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Surf Pay Log</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAC9ElEQVR42u3dMVIbQRCG0WGYABJuxFEckxJzCu7AUbgRiSNXOXO5XIZChVj13/O+GBtP66l3DRJc3Tw8Del/TSMQHIJDcAgOwSE4BIfgEByCQ4JDcAgOwSE4BIfgEByCQ3BIcAgOwSE4BIfgEByCQ3AIDmnteeyfP15P+vjbl3s4aPjUH9/EygLii39zYyiLiXN9un5KFhbn/eydiCwmLJKeOEqx6LdIJhn+ka02R9bEc1fIwgKRDpeV6BWdeIRprA4SfFlpwyLuEjPJcLRIHI1lRBxwGpxjhuHYREbxw07DcuQYHBvKKHvwaUCOH4BjcxkFhzANhY/SOMioORDvW1FhHNZG2bGsPUdw93h90se/Pf+6yHAu+825ufmTw/5wz6EoHNZG/UHZHCqGw9qIGNckgw+XFZXHYW0Ejc7mEBwqjsM1JWuANocK4LA24sZocwgOlcXhmpI4TJtDcAgOheFwwxE6UptDcAgOwaEjurp5eEq5dTr1nUg1O+P7o777LU82h+AQHIJDcAgOwSE4BIfgEBwSHIJDcAgOXaRvfz3HKPkC44gfUvtxB/z8WptDcAgOwaEuOOr/Xu64jhmpzSE4BIfycLjtSBymzSE4VBmHK0vcGG0O1cBheWQN0OYQHKqPw5UlaHQ2hyrhsDxShjb3OSoZLivKx2F51B+UzaGSOCyP4iM64k1NH+d3KpR98kwjIMM9hzJxWB41BzKNg4yAywof1YYwjcbxY25It/VR8ODTmBw57L+yW/koe9hpZI6Zh2MHH8UPOI3P0d5rpQyx0/fnUsRPA3WQeBw9fGQdYSUON/ESkyh75T7/UojkLrzg13NEDD36UrhGcpVXSIM7pDXy+/MwVFDS6QszazTqsouk39fr1mjXwYuk8ddw1+jb3w/beaFs8k3BNfbon4fzVCt7vgRpjS3zetXP5H0rgkNwCA7BITgEh+AQHIJDcEhwCA7BITgEh+AQHIJDcAgOCQ7BITgEh+AQHIJDcAgOwSGN30JZ+zPxvUPxAAAAAElFTkSuQmCC">
+<meta name="theme-color" content="#08677a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pay Log">
+<meta name="claude:search" content="A work log for surf lessons. Add each lesson with date, time worked, tips and pay owed, mark it paid, and see what is still owed and the total earned. Also a timesheet or pay tracker.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8f4f3;--card:#fff;--ink:#0d3440;--mute:#52727a;--sea:#08677a;--on:#fff;--sun:#ffc43d;--red:#b3261e;--line:#c5dedd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#07222b;--card:#0e323d;--ink:#e6f6f5;--mute:#9bc0c4;--sea:#5fd0d8;--on:#06252d;--red:#ff8a80;--line:#1f4b57;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#07222b;--card:#0e323d;--ink:#e6f6f5;--mute:#9bc0c4;--sea:#5fd0d8;--on:#06252d;--red:#ff8a80;--line:#1f4b57;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 'Bricolage Grotesque',system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:16px}
+h1{font-size:1.1rem;margin:0}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+#add{width:60px;height:60px;padding:0;font-size:2.4rem;line-height:1;flex:none}
+form[hidden]{display:none}
+input,select{font-size:16px!important}
+.owed{background:var(--sun);color:#0d3440;border-radius:28px 28px 8px 8px;padding:20px}
+.owed b{display:block;font-size:3.2rem;font-weight:800;line-height:1.05;overflow-wrap:anywhere}
+select{display:block;width:100%;font:inherit;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.sum{flex-wrap:wrap;gap:6px;display:flex;justify-content:space-between;padding:12px 4px;color:var(--mute)}
+.sum b{color:var(--ink)}
+form,li{background:var(--card);border-radius:12px;padding:14px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-size:.85rem;color:var(--mute);min-width:0}
+.wide{grid-column:1/-1}
+input{display:block;width:100%;min-width:0;font:inherit;padding:9px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink)}
+button{font:inherit;font-weight:600;border:1px solid var(--sea);border-radius:99px;padding:8px 14px;background:transparent;color:var(--sea);cursor:pointer}
+button.main{background:var(--sea);color:var(--on)}
+button.del{border-color:var(--red);color:var(--red)}
+ul{list-style:none;padding:0;display:grid;gap:8px}
+li{border-left:6px solid var(--sun)}
+li.paid{border-left-color:var(--sea)}
+.top{display:flex;justify-content:space-between;gap:10px;font-weight:600;overflow-wrap:anywhere}
+small{color:var(--mute);display:block;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+nav{display:flex;gap:8px;margin-top:20px}
+nav button[aria-pressed=true]{background:var(--sea);color:var(--on)}
+#msg{color:var(--mute);font-size:.85rem}
+</style>
+<main>
+<header><h1>Surf Pay Log</h1><button type="button" class="main" id="add" aria-label="Add lesson">+</button></header>
+<div class="owed">He owes you<b id="owed">$0.00</b></div>
+<div class="sum"><span>Paid to you <b id="got">$0.00</b></span><span>Tips <b id="tips">$0.00</b></span><span>Total made <b id="all">$0.00</b></span></div>
+<form id="f" hidden>
+<label class="wide">Lesson name<input id="name" required placeholder="Private lesson"></label>
+<label class="wide">Date<input id="date" type="date" required></label>
+<label>Hours<input id="h" type="number" min="0" step="any" inputmode="decimal"></label>
+<label>Minutes<input id="m" type="number" min="0" step="any" inputmode="numeric"></label>
+<label>Pay per hour ($)<input id="rate" type="number" min="0" step="any" inputmode="decimal"></label>
+<label>He owes ($)<input id="amt" type="number" min="0" step="0.01" inputmode="decimal" required></label>
+<label>Tip ($)<input id="tip" type="number" min="0" step="0.01" inputmode="decimal"></label>
+<label>Where is the tip?<select id="tipby"><option value="me">I already got it</option><option value="boss">He owes it to me</option></select></label>
+<small class="wide">“He owes” fills in by itself. Type over it for a custom amount. Don’t include the tip in it.</small>
+<button class="main wide" id="save">Add lesson</button>
+<button type="button" class="wide" id="cancel">Cancel</button>
+</form>
+<p id="msg" role="status">Loading your lessons…</p>
+<nav id="tabs"><button data-f="all" aria-pressed="true">All</button><button data-f="due" aria-pressed="false">Not paid</button><button data-f="paid" aria-pressed="false">Paid</button></nav>
+<ul id="list"></ul>
+</main>
+<script>
+const $=id=>document.getElementById(id),money=n=>'$'+n.toFixed(2);
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+let items=[],edit=null,filter='all',col=null,ready=false,armed=null;
+const KEY='surfpay';
+function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
+function local(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
+async function put(x,remove){
+ try{
+  if(col){const d=col.doc(x.id);await(remove?d.delete():d.set(x))}
+  else{const next=items.filter(i=>i.id!==x.id);if(!remove)next.push(x);localStorage.setItem(KEY,JSON.stringify(next));items=next;draw()}
+  return true
+ }catch(e){$('msg').textContent='That did not save. Check your connection and try again.';return false}
+}
+function draw(){
+ const cents=n=>Math.round((n||0)*100),total=items.reduce((t,x)=>t+cents(x.amt)+cents(x.tip),0),due=items.reduce((t,x)=>t+(x.paid?0:cents(x.amt)+(x.tipby==='boss'?cents(x.tip):0)),0);
+ $('owed').textContent=money(due/100);
+ $('got').textContent=money((total-due)/100);
+ $('tips').textContent=money(items.reduce((t,x)=>t+cents(x.tip),0)/100);
+ $('all').textContent=money(total/100);
+ const show=items.filter(x=>filter==='all'||(filter==='paid')===!!x.paid).sort((a,b)=>b.date.localeCompare(a.date));
+ $('list').replaceChildren(...show.map(x=>{
+  const li=el('li','',x.paid?'paid':''),top=el('div','','top'),row=el('div','','row');
+  top.append(el('span',x.name),el('span',money(x.amt)));
+  const time=(x.h||x.m)?` · ${x.h||0}h ${x.m||0}m`:'';
+  const btn=(t,c,fn)=>{const b=el('button',t,c);b.onclick=fn;row.append(b)};
+  btn(x.paid?'Undo paid':'Mark paid',x.paid?'':'main',()=>put({...x,paid:x.paid?'':today()}));
+  btn('Edit / rename','',()=>{edit=x;for(const k of['name','date','h','m','rate','amt','tip'])$(k).value=x[k]||'';$('tipby').value=x.tipby||'me';$('save').textContent='Save changes';$('f').hidden=false;$('f').scrollIntoView()});
+  btn(armed===x.id?'Tap again to delete':'Delete','del',()=>{if(armed!==x.id){armed=x.id;draw();return}armed=null;if(edit&&edit.id===x.id)reset();put(x,true)});
+  const tip=x.tip?' · tip '+money(x.tip)+(x.tipby==='boss'?' from him':' received'):'';
+  li.append(top,el('small',x.date+time+tip+(x.paid?' · paid '+x.paid:' · not paid')),row);
+  return li
+ }));
+ if(ready)$('msg').textContent=(show.length?'':'No lessons here yet.')+(col?'':' Saved on this device only.')
+}
+function reset(){const r=$('rate').value;$('f').reset();$('rate').value=r;$('date').value=today();edit=null;$('save').textContent='Add lesson';$('f').hidden=true}
+$('add').onclick=()=>{const open=!$('f').hidden;reset();$('f').hidden=open}
+for(const k of['h','m','rate'])$(k).oninput=()=>{const t=(+$('h').value||0)+(+$('m').value||0)/60,r=+$('rate').value;if(t&&r)$('amt').value=(t*r).toFixed(2)};
+$('f').onsubmit=async e=>{
+ e.preventDefault();
+ if(!ready){$('msg').textContent='Still loading. Try again in a moment.';return}
+ const x={id:edit?edit.id:'l'+Date.now(),name:$('name').value.trim(),date:$('date').value,h:+$('h').value,m:+$('m').value,rate:+$('rate').value,amt:+$('amt').value,tip:+$('tip').value,tipby:$('tipby').value,paid:edit?(items.find(i=>i.id===edit.id)||edit).paid||'':''};
+ $('save').disabled=true;
+ if(await put(x))reset();
+ $('save').disabled=false
+};
+$('cancel').onclick=reset;
+$('tabs').onclick=e=>{const f=e.target.dataset.f;if(!f)return;filter=f;for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.f===f);draw()};
+reset();
+(async()=>{
+ try{
+  if(window.claude&&claude.use){
+   const db=await claude.use('db'),user=await claude.use('user');
+   if(db&&user){
+    col=db.collection('data/users/'+await user.id());
+    col.onSnapshot(s=>{items=s.docs.map(d=>d.data());ready=true;draw()},()=>{$('msg').textContent='Could not load your lessons. Close and reopen the app.'});
+    return
+   }
+  }
+ }catch(e){col=null}
+ items=local();ready=true;draw()
+})();
+</script>
+
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
